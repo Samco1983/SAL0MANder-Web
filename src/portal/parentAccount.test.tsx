@@ -5,7 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { ThemeProvider } from '@app/providers/ThemeProvider'
 import { routes } from '@app/router'
 import { paths } from '@config/routes'
-import { buildParentActor } from './access'
+import { buildChildActor, buildMentorActor, buildParentActor, can } from './access'
 import {
   AUTO_SHOW_WARNING,
   completeParentConsent,
@@ -20,6 +20,21 @@ import { LocalPortalStorageAdapter, PortalAccessError } from './storage'
 describe('portal Phase 1 — PR 2 parent account', () => {
   beforeEach(() => {
     window.localStorage.clear()
+  })
+
+  it('limits the private balance to the learner view and preserves authorized family export', () => {
+    const adapter = new LocalPortalStorageAdapter()
+    const state = adapter.reset()
+    const record = state.points.find((p) => p.childId === 'child_marcus')!
+    const target = { type: 'points', record } as const
+    const parent = buildParentActor(state, record.householdId)
+    expect(can(buildChildActor(state, record.childId), 'view', target)).toBe(true)
+    expect(can(buildChildActor(state, 'child_leo'), 'view', target)).toBe(false)
+    expect(can({ kind: 'anonymous' }, 'view', target)).toBe(false)
+    expect(can(parent, 'view', target)).toBe(false)
+    expect(can(buildMentorActor(state, 'mentor_b'), 'view', target)).toBe(false)
+    expect(can(buildMentorActor(state, 'mentor_samuel'), 'view', target)).toBe(false)
+    expect(adapter.exportHousehold(parent, record.householdId).points).toContainEqual(record)
   })
 
   it('enforces consent gates, parent-only actions, and household-scoped receipts (never admin AuditLog)', () => {

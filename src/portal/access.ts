@@ -54,6 +54,11 @@ function hasActiveAssignment(actor: Extract<PortalActor, { kind: 'mentor' }>, hh
 
 export function can(actor: PortalActor, action: PortalAction, target: AccessTarget): boolean {
   if (actor.kind === 'anonymous') return false
+  // Ordinary views are learner-only. Family data export is separately authorized on the household.
+  if (target.type === 'points') {
+    return action === 'view' && actor.kind === 'child' &&
+      actor.householdId === target.record.householdId && actor.childId === target.record.childId
+  }
   const hhId = targetHh(target)
 
   if (actor.kind === 'parent') {
@@ -96,7 +101,7 @@ export function can(actor: PortalActor, action: PortalAction, target: AccessTarg
     if (hhId !== actor.householdId) return false
     if (action === 'view') {
       if (target.type === 'child') return target.record.id === actor.childId
-      if (target.type === 'work' || target.type === 'ask_question' || target.type === 'badge' || target.type === 'points') {
+      if (target.type === 'work' || target.type === 'ask_question' || target.type === 'badge') {
         return target.record.childId === actor.childId
       }
       if (target.type === 'feedback') return target.record.childId === actor.childId && target.record.status === 'visible_to_child'
