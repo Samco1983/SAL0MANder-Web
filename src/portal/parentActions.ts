@@ -24,10 +24,13 @@ function revokeChildRoomAccessInState(state: PortalState, childId: string, onlyG
   }
 }
 
-export const CONSENT_NOTICE_VERSION = '2026-11-25-demo-v2'
+export const CONSENT_NOTICE_VERSION = '2026-11-29-demo-v3'
 
 export const CONSENT_NOTICE_POINTS = [
   'What is collected: first name or nickname, math level, saved practice work, and Ask Mr. Sam questions (text + one photo with your teen’s name covered). Never teen email, password, last name, or teen video.',
+  'Guest play saves game progress on the device. It does not create an enrolled learning record or a saved arcade-point total.',
+  'Enrolled learning activities record the question or skill, the submitted answer and the learning result. Gameplay help preserves credit already earned for a correct answer.',
+  'Only your teen sees their saved arcade-point total in their profile. The total stays off leaderboards and ordinary family and teacher reports. You can still request review, export or deletion. Where a game offers a bonus, help may reduce only the new bonus for that action.',
   'Nothing is recorded: no video, transcript, or AI note-taker in live Google Meet sessions. A parent is present for every private lesson with a teen.',
   'Review-first questions: every teen question goes to your verified email first. Only your yes (single-use 72 h approve link + fresh one-time code, or a forward from your verified email) releases it to Mr. Sam. No Auto-send.',
   'Your rights: you can review your teen’s saved items, pull back approvals, revoke remembered devices, withdraw consent, turn questions off, export, or delete your family’s records at any time.',
