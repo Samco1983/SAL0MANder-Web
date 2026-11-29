@@ -105,9 +105,18 @@ export function TermsPage() {
             Students and accounts
           </h2>
           <p>
-            Students never create an account to play, and are never asked for a real name, an email
+            Students never create an account to play a guest activity, and are never asked for a real name, an email
             address, or a password. A player may pick a nickname so a shared device can keep more
             than one person&apos;s progress apart.
+          </p>
+          <p>
+            Guest activities can save progress in this browser. Completing one does not enroll a
+            learner or create a named online learning record or a private arcade-point balance.
+          </p>
+          <p>
+            Help with a game action preserves credit for an educational answer already earned.
+            If a game offers a bonus for completing an action independently, help can reduce only
+            the new bonus for that action. Previously earned points stay earned.
           </p>
           <p>
             What information exists and where it is kept is set out on the{' '}
