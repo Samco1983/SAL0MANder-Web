@@ -112,6 +112,20 @@ function UndeliveredResult({
  */
 export function GuestPlayPage() {
   const { activityId } = useParams<{ activityId: string }>()
+  if (env.isProd && !isSampleActivityId(activityId)) {
+    return (
+      <AppShell>
+        <main>
+          <h1>We could not find that activity</h1>
+          <LinkButton to={paths.guestPlayIndex}>Choose a game</LinkButton>
+        </main>
+      </AppShell>
+    )
+  }
+  return <GuestActivity activityId={activityId} />
+}
+
+function GuestActivity({ activityId }: { activityId: string | undefined }) {
   const [searchParams] = useSearchParams()
   const state = useGuestActivity(activityId)
   // Minted lazily on the device; not authentication, carries no PII.
@@ -624,7 +638,7 @@ export function GuestPlayPage() {
             </PlaceholderNotice>
 
             <div className={styles.meta} data-puzzle-picture={activePicture?.key ?? ''}>
-              <span>activity: {activityId ?? '—'}</span>
+              {isSampleActivityId(activityId) ? <span>activity: {activityId}</span> : null}
               <span>version: {state.status === 'ready' ? state.bundle.version.id : '—'}</span>
               <span>picture: {activePicture ? activePicture.name : '—'}</span>
               <span>guest: {identity.guestToken.slice(0, 8)}… (device-local, not an account)</span>
