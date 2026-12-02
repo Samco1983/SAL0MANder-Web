@@ -121,9 +121,9 @@ export function PrivacyPage() {
             For teachers and school technology staff
           </h2>
           <p>
-            {env.appName} is used by students in classrooms, so it is built to collect as little as
-            possible. Student work is practice, not a record: the software is designed so a class
-            can use it without the school handing over student information.
+            Sharing a guest activity with a class does not enroll the students. Guest puzzle
+            progress stays in the browser. A student can use gameplay help without creating
+            a named online learning record or a saved arcade-point balance.
           </p>
           {/*
             The "get in touch" sentence that used to sit here was replaced by
